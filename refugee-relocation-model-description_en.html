@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Model description of Refugee Relocation, an agent-based model of wartime migration under exit restrictions in Ukraine.">
+  <title>Refugee Relocation · Model description</title>
+  <style>
+:root {
+  color-scheme: light;
+  --page: #eef0f4;
+  --paper: #fdfdfb;
+  --ink: #272b35;
+  --muted: #636a7a;
+  --accent: #4a5c8a;
+  --accent-dark: #33426b;
+  --line: #cdd2dd;
+  --soft: #eef1f7;
+  --link: #3c5a8e;
+  --accent-soft: #e7ebf4;
+}
+* { box-sizing: border-box; }
+html { min-width: 320px; background: var(--page); }
+body {
+  margin: 0;
+  padding: 42px 22px;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 12% 8%, rgba(255, 255, 255, 0.70), transparent 30rem),
+    var(--page);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 19px;
+  line-height: 1.62;
+}
+article.document {
+  width: min(100%, 920px);
+  margin: 0 auto;
+  padding: clamp(38px, 7vw, 74px);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: 0 18px 50px rgba(45, 52, 75, 0.10);
+}
+h1, h2, h3 {
+  color: var(--ink);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.18;
+  text-wrap: balance;
+}
+h1 {
+  margin: 0 0 14px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2.25rem, 6vw, 3.75rem);
+  font-weight: 400;
+  letter-spacing: -0.035em;
+}
+h2 {
+  margin: 2.3em 0 0.65em;
+  color: var(--accent-dark);
+  font-size: 1.34rem;
+  font-weight: 750;
+  letter-spacing: -0.012em;
+}
+h3 { margin: 1.8em 0 0.55em; color: #3a4258; font-size: 1.08rem; }
+p { margin: 0 0 1em; }
+ul, ol { padding-left: 1.45em; }
+li { margin: 0.26em 0; }
+a { color: var(--link); text-underline-offset: 0.14em; }
+.document-meta {
+  margin: 0 0 24px;
+  padding-left: 13px;
+  color: var(--muted);
+  border-left: 3px solid var(--accent);
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+code {
+  padding: 0.12em 0.34em;
+  color: #33426b;
+  background: #eef1f7;
+  border-radius: 4px;
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-size: 0.83em;
+}
+.document-figure {
+  margin: 22px 0 28px;
+  padding: 16px;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  break-inside: avoid;
+  overflow-x: auto;
+}
+.document-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+.document-figure img.diagram { min-width: 680px; }
+figcaption {
+  margin-top: 12px;
+  color: var(--muted);
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+.figure-label { color: var(--accent-dark); font-weight: 750; }
+.table-caption { color: var(--muted); font-family: Inter, ui-sans-serif, system-ui, sans-serif; font-size: 0.86rem; }
+.table-wrap { width: 100%; margin: 20px 0 28px; overflow-x: auto; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.86rem;
+  line-height: 1.45;
+}
+.table-wrap--wide table { min-width: 1050px; }
+th, td { padding: 11px 12px; text-align: left; vertical-align: top; border: 1px solid var(--line); }
+th { color: var(--accent-dark); background: var(--soft); font-weight: 750; }
+tbody tr:nth-child(even) td { background: #f8f9fc; }
+@media (max-width: 640px) {
+  body { padding: 14px; font-size: 18px; }
+  article.document { padding: 30px 20px; border-radius: 13px; }
+  .document-figure { margin-inline: -8px; padding: 9px; }
+}
+@media print {
+  @page { size: A4; margin: 18mm; }
+  html, body { background: #ffffff; }
+  body { padding: 0; color: #000000; font-size: 10.5pt; }
+  article.document { width: auto; padding: 0; border: 0; border-radius: 0; box-shadow: none; }
+  h2, h3 { break-after: avoid; }
+  .document-figure { padding: 0; border: 0; overflow: visible; }
+  .document-figure img.diagram { min-width: 0; }
+  a { color: inherit; text-decoration: none; }
+}
+  .site-bar { width:min(1080px,calc(100% - 32px)); margin:20px auto 0; display:flex; align-items:center; justify-content:space-between; gap:14px; font-size:.9rem; }
+.site-bar > a { color:var(--accent); font-weight:700; white-space:nowrap; text-decoration:none; }
+.site-bar > a:hover { text-decoration:underline; }
+.site-bar .lang-switch { display:inline-flex; gap:3px; padding:3px; background:#fff; border:1px solid var(--line); border-radius:999px; }
+.site-bar .lang-opt { display:inline-flex; min-width:58px; min-height:30px; align-items:center; justify-content:center; padding:0 13px; color:var(--accent); border-radius:999px; font-size:.75rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; text-decoration:none; }
+.site-bar .lang-opt:hover { background:var(--accent-soft); }
+.site-bar .lang-opt[aria-current] { color:#fff; background:var(--accent); }
+@media print { .site-bar { display:none; } }
+
+.doc-byline{display:block;margin:0 0 26px;color:var(--muted);font-family:Inter,ui-sans-serif,system-ui,sans-serif;font-size:.88rem;line-height:1.5;padding-left:13px;border-left:3px solid var(--accent)}
+/* type-scale-112 */
+@media screen { html { font-size:112.5%; } }
+</style>
+</head>
+<body>
+<nav class="site-bar" aria-label="Document navigation">
+    <a href="index.html">← Overview</a>
+    <div class="lang-switch" role="group" aria-label="Language">
+      <a class="lang-opt" href="refugee-relocation-model-description_en.html" hreflang="en" lang="en" title="English" aria-current="page">EN</a>
+      <a class="lang-opt" href="refugee-relocation-model-description_ua.html" hreflang="uk" lang="uk" title="Українська">UA</a>
+    </div>
+  </nav>
+  <article class="document">
+<h1>Refugee Relocation · Model description</h1>
+<p class="doc-byline">Artem Serdyuk · Zhytomyr Polytechnic State University · National University of Kyiv-Mohyla Academy · <a href="mailto:a.serdiuk@ukma.edu.ua">a.serdiuk@ukma.edu.ua</a> · January–July 2025</p>
+<p>This description covers the model published on Zenodo (<a href="https://doi.org/10.5281/zenodo.15823652" target="_blank" rel="noopener" class="uri">https://doi.org/10.5281/zenodo.15823652</a>, “Netlogo Relocation Model 5”, July 2025). The same record contains the full ODD description (Overview, Design concepts, Details), a standard protocol for documenting agent-based models. The shorter description below follows the ODD, the Info tab and, where they differ, the model code. The model was developed in NetLogo 6.4 and also runs in a browser, although the browser version cannot export the event log. Its mechanisms of stress, destination choice, adaptation and return were later reused in <a href="https://ekartem.github.io/relocation-18-22/">Relocation 18-22</a>.</p>
+<h2 id="what-the-model-is-for">What the model is for</h2>
+<p>Refugee Relocation is an agent-based model of war-induced migration. Each citizen is an individual agent that follows a set of behavioral rules, and migration patterns emerge from their decisions and interactions. Every day, a citizen can stay, leave for another city or, as a refugee, return home.</p>
+<p>The model evaluates how rebuilding, return payments and allowances in host cities affect post-war return migration, and how their effects depend on when the war ends. It separates initial displacement from return migration: citizens leave in response to stress, and they return after comparing conditions at home with those in the host city, with losses weighing more than gains.</p>
+<h2 id="model-environment">Model environment</h2>
+<p>Nine cities are arranged in a 3 × 3 grid, with the front line along the eastern (right) edge. A city’s column sets its war exposure: 1 (low), 2 (moderate) or 3 (high, eastern column). Its row sets its recovery rate: 1 (slow), 2 (moderate) or 3 (fast). A button lets the user move the front line to another edge of the grid, which changes the war exposure of the cities accordingly.</p>
+<p>Each city starts with the same population (<code>number-of-citizens</code>) and 50–100 units of infrastructure (<code>facilities</code>) per resident. The probability of damage in the eastern cities grows with the intensity of fighting. Cities recover about 0.03% of their facilities daily, scaled by the share of their original population still present, with random variation of ±15%. The source description estimates annual recovery at about 15% with the full population. Population loss therefore slows recovery.</p>
+<p>One simulation step (tick) is one day. War hostilities (<code>hostilities</code>) take the values 0, 1 or 2 and follow a sine wave with a period of 120 days, updated every seven days. The war ends on the day set by <code>endwar-day</code>, or when the <strong>End War</strong> button is pressed.</p>
+<h2 id="citizens">Citizens</h2>
+<p>Each citizen has:</p>
+<ul>
+<li>savings (economic state), drawn from a normal distribution with mean 300 and standard deviation 200, limited to 0–500;</li>
+<li>a sense of safety (0–100), lower in cities with higher war exposure, and a stress level (0–100);</li>
+<li>personal thresholds for acceptable safety, savings, savings of friends and family, and social isolation;</li>
+<li>a movement threshold (<code>movement-threshold</code>), drawn from a normal distribution with mean 8 and standard deviation 3; the threshold is higher for citizens with more savings and more friends and family nearby;</li>
+<li>a network of friends and family in the same city (<code>friends-and-family</code>), with links that last when citizens move.</li>
+</ul>
+<p>Citizens give financial support to friends and family in the same city. If the savings of a friend or family member fall below an acceptable level and the citizen’s own savings exceed their personal threshold, the citizen transfers 10% of their savings.</p>
+<h2 id="stress-and-the-decision-to-leave">Stress and the decision to leave</h2>
+<p>The model follows the transactional theory of stress by Richard S. Lazarus and Susan Folkman: people appraise a threat and the resources they have to cope with it (Lazarus and Folkman, 1984).</p>
+<p>Chronic stress grows when savings or perceived safety fall below personal thresholds, or when too few friends and family live nearby. For citizens in their home cities, stress also grows with war exposure and the intensity of fighting. After the war, it gradually declines.</p>
+<p>Three acute stress triggers can each prompt a citizen to consider leaving: seven or more days of shelling within a week, personal losses exceeding half their savings, or the departure of a third of their friends and family within a week. Otherwise, the model combines weaker signals into a combined score with these weights: shelling (3.7), personal losses (3.3), departure of friends and family (4.2), and low perceived safety (5.8). The weights reflect the factor structure of the War Trauma Exposure Scale (Özüorçun Küçükertan and Karancı, 2023) and the importance of safety in the decision to leave. A citizen considers moving when the combined score reaches their movement threshold.</p>
+<figure class="document-figure"><a class="figure-zoom" href="img/decision-to-leave_en.svg" target="_blank" rel="noopener"><img src="img/decision-to-leave_en.svg" alt="Stress and the decision to leave: acute stress triggers, chronic stress, the evaluation of expected life quality in other cities and the economic check." loading="lazy"></a><figcaption><span class="figure-label">Figure 1.</span> Stress and the decision to leave: acute stress triggers, chronic stress, the evaluation of expected life quality in other cities and the economic check.</figcaption></figure>
+<h2 id="choosing-a-destination">Choosing a destination</h2>
+<p>A citizen who considers moving compares every other city with their own and estimates its expected life quality:</p>
+<p>expected value = (economic score − own economic score) × 0.22 + (safety score − own safety score) × 0.83 + (social score − own social score) × 0.33 − distance × 0.14 + decision noise</p>
+<p>Scores are normalized to a 0–1 scale relative to the best city. The social score reflects the number of friends and family in the destination. The weights come from the second wave of the Centre for Economic Strategy’s survey of Ukrainian refugees (Mykhailyshyna et al., 2023). Decision noise grows with stress, which reflects research on how people under acute stress cut their search for information short and accept the first satisfactory option (Starcke and Brand, 2012).</p>
+<p>The citizen then checks whether their savings are enough for the move (the economic check). Higher stress lowers the amount they need before leaving. If they cannot afford the move, they stay and gain 10 stress points. If they leave, they pay a distance-dependent cost, lose 20% of their remaining savings, gain 15–24 stress points and cannot move again for 30 days.</p>
+<h2 id="life-as-a-refugee">Life as a refugee</h2>
+<p>In the model, anyone living outside their home city is a refugee, whether or not they have crossed a border. Four processes are updated daily:</p>
+<ul>
+<li><strong>Employment.</strong> Target employment rates are 40% during the first 18 months and 60% after that, based on the fourth wave of the Centre for Economic Strategy’s survey (Mykhailyshyna et al., 2025). Job offers pay 0.4–1.2 units per day. Refugees accept an offer only if the pay exceeds their daily allowance. If employment exceeds the target, some lose their jobs.</li>
+<li><strong>Allowance.</strong> Unemployed refugees receive a monthly allowance (<code>refugee-monthly-allowance</code>). It is means-tested: the full amount below 50 units of savings, 80% for 50–99, 50% for 100–199, 20% for 200–299 and nothing from 300. The allowance is paid from the host city’s facilities, so a city with many refugees has less to rebuild with.</li>
+<li><strong>Nostalgia</strong> (<code>nostalgia-level</code>). On arrival, it is 50–70 points. It declines by roughly two-thirds over about two years, faster among employed and well-adapted refugees, with random variation between individuals. The decline follows the survey finding that the share of refugees who preferred Ukraine to their host country fell from 42% in November 2022 to 19% in December 2024.</li>
+<li><strong>Adaptation</strong> (from −100 to +100). It grows with employment and with friends and family nearby, and falls with stress and strong nostalgia.</li>
+</ul>
+<p>For refugees, stress also grows with low savings, unemployment, isolation and nostalgia, and falls with adaptation and work.</p>
+<h2 id="the-decision-to-return">The decision to return</h2>
+<p>The return decision follows prospect theory: people judge outcomes as gains or losses relative to their present situation, and losses weigh more than gains of the same size (Kahneman and Tversky, 1979). A refugee compares their home city with the city where they live now:</p>
+<ul>
+<li>the change in safety, with weight 0.37;</li>
+<li>the change in the economy, with weight 0.40;</li>
+<li>the change in the number of friends and family nearby, with weight 0;</li>
+<li>how far the home city has been rebuilt above the refugee’s acceptable level, with weight 0.16.</li>
+</ul>
+<p>Deterioration counts twice (loss aversion); improvement keeps its original weight. Nostalgia, low savings and high stress favor return, while adaptation and employment discourage it. The economic hardship and stress terms apply when the respective personal thresholds are crossed. The comparison weights come from the fourth wave of the Centre for Economic Strategy’s survey.</p>
+<p>The model compares the combined score with a return threshold, drawn anew from a normal distribution with mean 2 and standard deviation 1. The threshold is higher for citizens with more savings and more friends and family. Return requires at least 30 days since the previous move and enough savings, including the return payment (<code>pay-for-return</code>), to cover the trip. Refugees who return become residents of their home cities again and may leave if conditions get worse.</p>
+<figure class="document-figure"><a class="figure-zoom" href="img/decision-to-return_en.svg" target="_blank" rel="noopener"><img src="img/decision-to-return_en.svg" alt="The decision to return: push factors in the host city, pull factors at home, loss aversion and the economic check." loading="lazy"></a><figcaption><span class="figure-label">Figure 2.</span> The decision to return: push factors in the host city, pull factors at home, loss aversion and the economic check.</figcaption></figure>
+<h2 id="the-end-of-the-war">The end of the war</h2>
+<p>When the simulation reaches <code>endwar-day</code> or the user presses <strong>End War</strong>, fighting stops, all cities receive the lowest war exposure and become equally safe, recorded damage is reset, and post-war policies take effect. The allowance changes to <code>post-war-refugee-allowance</code>, the return payment to <code>post-war-return-payment</code>, and damaged cities recover the share of lost facilities set by <code>rebuild-percentage</code>.</p>
+<h2 id="experiments">Experiments</h2>
+<p>The model file contains twelve BehaviorSpace experiments. The main experiment (“Sobol Analysis”) varies four parameters in a full factorial design: <code>endwar-day</code> (50, 100, 150, 200, 300), <code>rebuild-percentage</code> (0, 50, 100), <code>post-war-return-payment</code> (0, 50, 100) and <code>post-war-refugee-allowance</code> (0, 50, 100). During the war, the allowance is 50 and the return payment is 0. Each city starts with 100 residents, each with five friends and family members. Each combination is tested in ten 365-day runs, 1,350 runs in total. Outputs include the number of returned refugees and current residents in each city, and the total number of displaced citizens.</p>
+<h2 id="how-to-use-the-model">How to use the model</h2>
+<p>Press <strong>Setup</strong> to create the cities and their citizens. Press <strong>Go</strong> to start the simulation, and press it again to pause.</p>
+<p><strong>Sliders</strong></p>
+<ul>
+<li><strong>number-of-citizens</strong> (100–1000): citizens per city. The total population is nine times this value.</li>
+<li><strong>friends-and-family</strong> (1–10, default 5): size of each citizen’s network of friends and family.</li>
+<li><strong>refugee-monthly-allowance</strong> (0–100): monthly allowance for unemployed refugees during the war.</li>
+<li><strong>pay-for-return</strong> (0–300): one-time payment to a refugee who returns during the war.</li>
+<li><strong>endwar-day</strong> (1–300): the day the war ends.</li>
+<li><strong>post-war-refugee-allowance</strong> (0–100), <strong>post-war-return-payment</strong> (0–300) and <strong>rebuild-percentage</strong> (0–100): the allowance, the return payment and the share of lost infrastructure restored after the war.</li>
+</ul>
+<p><strong>Buttons</strong></p>
+<ul>
+<li><strong>End War</strong>: ends the war at once.</li>
+<li><strong>Attack from New Direction</strong>: moves the front line to another side of the grid.</li>
+<li><strong>Pay 300$ to war zone</strong>: adds 300 units to the savings of everyone living in the cities of the eastern column.</li>
+</ul>
+<p><strong>Monitors and plots</strong></p>
+<ul>
+<li><strong>Refugees</strong> and the monitors under each city: the number of refugees and the population of each city.</li>
+<li><strong>Hostilities</strong>: intensity of fighting.</li>
+<li><strong>Population</strong>: population of each city over time.</li>
+<li><strong>Economy</strong> and <strong>Citizens Econ State Distribution</strong>: savings and city facilities, and the distribution of savings.</li>
+<li><strong>Chronic Stress Level</strong>, <strong>Refugee Employment</strong> and <strong>Refugee Adaptation</strong>: average stress, the share of refugees with a job, and their adaptation.</li>
+</ul>
+<p><strong>Agent colors:</strong> cities are white; red indicates citizens living as usual; orange, citizens considering a move; yellow, citizens who have moved.</p>
+<h2 id="things-to-try">Things to try</h2>
+<ul>
+<li>Move <code>endwar-day</code> from 50 to 300 and compare the number of returned refugees one year after the start.</li>
+<li>Compare rebuilding of 0%, 50% and 100% after an early and after a late end of the war.</li>
+<li>Increase the return payment or reduce the post-war allowance and compare the number of returns with the baseline.</li>
+<li>Press <strong>Attack from New Direction</strong> and watch the migration flows change direction.</li>
+<li>Press <strong>Pay 300$ to war zone</strong> early in a run and watch whether more poor residents manage to leave.</li>
+<li>Vary <code>friends-and-family</code> from 1 to 10 and watch whether citizens leave in larger groups.</li>
+</ul>
+<h2 id="references">References</h2>
+<p>Grimm, V., Railsback, S. F., Vincenot, C. E., Berger, U., Gallagher, C., DeAngelis, D. L., Edmonds, B., Ge, J., Giske, J., Groeneveld, J., Johnston, A. S. A., Milles, A., Nabe-Nielsen, J., Polhill, J. G., Radchuk, V., Rohwäder, M.-S., Stillman, R. A., Thiele, J. C., &amp; Ayllón, D. (2020). The ODD protocol for describing agent-based and other simulation models: A second update to improve clarity, replication, and structural realism. <em>Journal of Artificial Societies and Social Simulation</em>, 23(2), 7. <a href="https://doi.org/10.18564/jasss.4259" target="_blank" rel="noopener" class="uri">https://doi.org/10.18564/jasss.4259</a></p>
+<p>Kahneman, D., &amp; Tversky, A. (1979). Prospect theory: An analysis of decision under risk. <em>Econometrica</em>, 47(2), 263–291. <a href="https://doi.org/10.2307/1914185" target="_blank" rel="noopener" class="uri">https://doi.org/10.2307/1914185</a></p>
+<p>Lazarus, R. S., &amp; Folkman, S. (1984). <em>Stress, appraisal, and coping</em>. Springer.</p>
+<p>Mykhailyshyna, D., Samoiliuk, M., &amp; Tomilina, M. (2023). <em>Refugees from Ukraine: Who are they, how many are there and how to return them?</em> Centre for Economic Strategy. <a href="https://ces.org.ua/wp-content/uploads/2023/09/refugees.pdf" target="_blank" rel="noopener" class="uri">https://ces.org.ua/wp-content/uploads/2023/09/refugees.pdf</a></p>
+<p>Mykhailyshyna, D., Samoiliuk, M., Tomilina, M., Myronenko, O., Levchenko, Y., &amp; Vyshlinsky, H. (2025). <em>Ukrainian refugees after three years abroad: How many and who will return? Fourth wave of research</em>. Centre for Economic Strategy. <a href="https://ces.org.ua/wp-content/uploads/2025/03/ukrainian-refugees.-fourth-wave.pdf" target="_blank" rel="noopener" class="uri">https://ces.org.ua/wp-content/uploads/2025/03/ukrainian-refugees.-fourth-wave.pdf</a></p>
+<p>Özüorçun Küçükertan, N., &amp; Karancı, A. N. (2023). A study for scale development: War Trauma Exposure Scale. <em>AYNA Klinik Psikoloji Dergisi</em>, 10(2), 265–293. <a href="https://doi.org/10.31682/ayna.1202068" target="_blank" rel="noopener" class="uri">https://doi.org/10.31682/ayna.1202068</a></p>
+<p>Serdyuk, A. (2025). <em>Netlogo Relocation Model 5</em> [Model and ODD]. Zenodo. <a href="https://doi.org/10.5281/zenodo.15823652" target="_blank" rel="noopener" class="uri">https://doi.org/10.5281/zenodo.15823652</a></p>
+<p>Starcke, K., &amp; Brand, M. (2012). Decision making under stress: A selective review. <em>Neuroscience &amp; Biobehavioral Reviews</em>, 36(4), 1228–1248.</p>
+
+</article>
+</body>
+</html>

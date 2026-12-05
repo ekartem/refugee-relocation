@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Розповідь про модель «Біженці: виїзд і повернення»: що відбувається, коли змінюється вік заборони на виїзд.">
+<title>День, коли закінчиться війна</title>
+<style>
+:root {
+color-scheme: light;
+--canvas: #eef0f4;
+--paper: #fdfdfb;
+--ink: #272b35;
+--muted: #636a7a;
+--accent: #4a5c8a;
+--accent-dark: #33426b;
+--accent-soft: #e7ebf4;
+--line: #cdd2dd;
+--link: #3c5a8e;
+--focus: #9a693d;
+--shadow: 0 18px 48px rgba(45, 52, 75, 0.12);
+}
+* { box-sizing: border-box; }
+html { min-width: 320px; scroll-behavior: smooth; background: var(--canvas); }
+body {
+margin: 0;
+color: var(--ink);
+background:
+radial-gradient(circle at 14% 12%, rgba(255, 255, 255, 0.78), transparent 28rem),
+var(--canvas);
+font-family: Aptos, Calibri, "Segoe UI", Arial, sans-serif;
+font-size: 19px;
+line-height: 1.6;
+}
+.site-bar {
+width: min(1080px, calc(100% - 32px));
+margin: 20px auto 0;
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 14px;
+color: var(--muted);
+font-size: 0.82rem;
+}
+.site-bar > a {
+flex: none;
+color: var(--accent-dark);
+font-weight: 700;
+white-space: nowrap;
+text-decoration: none;
+}
+.site-bar > a:hover { color: var(--link); }
+.site-bar > a:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.site-label { flex: 1 1 auto; text-align: center; letter-spacing: 0.04em; }
+.lang-switch {
+display: inline-flex;
+flex: none;
+gap: 3px;
+padding: 3px;
+background: #ffffff;
+border: 1px solid var(--line);
+border-radius: 999px;
+box-shadow: 0 2px 6px rgba(45, 52, 75, 0.10);
+}
+.lang-opt {
+display: inline-flex;
+min-width: 58px;
+min-height: 30px;
+align-items: center;
+justify-content: center;
+padding: 0 13px;
+color: var(--accent-dark);
+background: transparent;
+border-radius: 999px;
+font-size: 0.75rem;
+font-weight: 800;
+letter-spacing: 0.08em;
+line-height: 1.1;
+text-transform: uppercase;
+text-decoration: none;
+transition: background 150ms ease, color 150ms ease;
+}
+.lang-opt:hover { color: var(--accent-dark); background: var(--accent-soft); }
+.lang-opt[aria-current] { color: #ffffff; background: var(--accent); box-shadow: 0 1px 3px rgba(51,66,107,.35); }
+.lang-opt:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+main.document {
+width: min(1080px, calc(100% - 32px));
+margin: 16px auto 34px;
+padding: 64px 76px 80px;
+background: var(--paper);
+border: 1px solid var(--line);
+border-radius: 14px;
+box-shadow: var(--shadow);
+}
+h1, h2, h3 { text-wrap: balance; }
+h1 {
+margin: 0 0 18px;
+color: var(--accent-dark);
+font-family: Georgia, "Times New Roman", serif;
+font-size: clamp(2rem, 4vw, 2.75rem);
+font-weight: 500;
+line-height: 1.12;
+letter-spacing: -0.025em;
+}
+.doc-byline {
+display: grid;
+gap: 2px;
+margin: 0 0 32px;
+padding: 0 0 16px;
+color: var(--muted);
+border-bottom: 1px solid var(--line);
+font-size: 0.85rem;
+line-height: 1.45;
+}
+.doc-byline .byline-name { color: var(--ink); font-size: 0.95rem; font-weight: 700; }
+.doc-byline .byline-copy { margin-top: 4px; font-size: 0.78rem; }
+.doc-byline a { color: var(--link); }
+h2 {
+margin: 46px 0 15px;
+padding-top: 10px;
+color: var(--accent-dark);
+font-size: 1.46rem;
+line-height: 1.25;
+border-top: 1px solid var(--line);
+}
+h3 {
+margin: 30px 0 10px;
+color: var(--accent-dark);
+font-size: 1.13rem;
+line-height: 1.3;
+}
+p { margin: 0 0 0.92em; }
+ul, ol { margin: 0.4em 0 1.05em; padding-left: 1.55em; }
+li { margin: 0.3em 0; }
+a { color: var(--link); text-underline-offset: 0.15em; }
+.model-link { font-weight: 700; }
+.model-link::after { content: "\00a0\25b8"; font-size: 0.86em; }
+strong { color: var(--ink); }
+code {
+padding: 0.1em 0.34em;
+color: var(--accent-dark);
+background: var(--accent-soft);
+border-radius: 4px;
+font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+font-size: 0.84em;
+}
+figure {
+margin: 32px auto 26px;
+padding: 15px;
+background: #ffffff;
+border: 1px solid var(--line);
+border-radius: 11px;
+break-inside: avoid;
+overflow-x: auto;
+}
+figure img,
+figure svg,
+img.diagram {
+display: block;
+width: 100%;
+min-width: 660px;
+height: auto;
+margin: 0 auto;
+}
+figcaption {
+margin-top: 13px;
+color: var(--muted);
+font-size: 0.88rem;
+line-height: 1.45;
+}
+figcaption b, figcaption strong { color: var(--ink); font-weight: 700; }
+.table-wrap { width: 100%; margin: 12px 0 30px; overflow-x: auto; }
+table {
+width: 100%;
+margin: 12px 0 30px;
+border-collapse: collapse;
+font-size: 0.9rem;
+line-height: 1.42;
+}
+thead { background: var(--accent-soft); }
+th, td {
+padding: 10px 11px;
+vertical-align: top;
+text-align: left;
+border: 1px solid var(--line);
+}
+th { color: var(--accent-dark); font-weight: 700; }
+tbody tr:nth-child(even) { background: #f3f5f9; }
+.page-footer {
+width: min(1080px, calc(100% - 32px));
+margin: 0 auto 30px;
+color: var(--muted);
+text-align: center;
+font-size: 0.78rem;
+line-height: 1.5;
+}
+@media (max-width: 760px) {
+body { font-size: 18px; }
+.site-bar { margin-top: 14px; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.site-label { display: none; }
+main.document { width: 100%; margin: 12px 0 0; padding: 36px 20px 56px; border-inline: 0; border-radius: 0; }
+figure { margin-inline: -8px; padding: 9px; }
+}
+@media (prefers-reduced-motion: reduce) {
+html { scroll-behavior: auto; }
+.lang-opt { transition: none; }
+}
+@media print {
+@page { size: A4; margin: 18mm 17mm 20mm; }
+html, body { background: #ffffff; }
+body { color: #000000; font-size: 10.5pt; line-height: 1.42; }
+.site-bar, .page-footer { display: none; }
+main.document { width: auto; margin: 0; padding: 0; border: 0; border-radius: 0; box-shadow: none; }
+h1 { color: #000000; font-size: 22pt; }
+.doc-byline { padding: 0; color: #333333; background: transparent; border: 0; }
+h2 { margin-top: 24pt; color: #000000; font-size: 14pt; break-after: avoid; }
+h3 { color: #000000; break-after: avoid; }
+figure { padding: 0; border: 0; overflow: visible; }
+figure img, figure svg, img.diagram { min-width: 0; }
+table { font-size: 8.5pt; break-inside: auto; }
+tr, figure, figcaption { break-inside: avoid; }
+thead { display: table-header-group; }
+a { color: inherit; text-decoration: none; }
+.model-link::after { content: ""; }
+}
+
+.document-figure{margin:32px auto 26px;padding:15px;background:#fff;border:1px solid var(--line);border-radius:11px}
+.figure-label{color:var(--ink);font-weight:700}
+/* type-scale-112 */
+@media screen { html { font-size:112.5%; } }
+</style>
+</head>
+<body>
+  <nav class="site-bar" aria-label="Document navigation">
+    <a href="index_ua.html">← До огляду</a>
+    <span class="site-label">Вступ · Біженці: виїзд і повернення</span>
+    <div class="lang-switch" role="group" aria-label="Мова">
+      <a class="lang-opt" href="refugee-relocation-introduction_en.html" hreflang="en" lang="en" title="English">EN</a>
+      <a class="lang-opt" href="refugee-relocation-introduction_ua.html" hreflang="uk" lang="uk" title="Українська" aria-current="page">UA</a>
+    </div>
+  </nav>
+  <main class="document">
+<h1>День, коли закінчиться війна</h1>
+<p class="doc-byline">
+<span class="byline-name">Артем Сердюк</span>
+<span class="byline-affil">Державний університет «Житомирська політехніка» · Національний університет «Києво-Могилянська академія» · <a href="mailto:a.serdiuk@ukma.edu.ua">a.serdiuk@ukma.edu.ua</a></span>
+<span class="byline-copy">Січень–липень 2025 року</span>
+</p>
+<p>Уявімо матір, яка в березні 2022 року виїхала з прифронтового міста разом із восьмирічним сином. За три роки за кордоном вона могла знайти роботу, син – звикнути до місцевої школи, а ностальгія – ослабнути. Мир поставить перед нею непросте питання. Чи повернеться така родина, коли війна закінчиться і рідне місто почнуть відбудовувати?</p>
+<p>Перед подібним вибором стоять мільйони українців. У доповіді 2025 року ми наводили оцінки від шести до десяти мільйонів українців за кордоном. На рішення біженців можуть вплинути відбудова міст, виплати за повернення та зміна розміру допомоги за кордоном. Проте день закінчення війни ніхто не може обрати наперед. Ми досліджуємо, як можна сприяти поверненню біженців і наскільки кожен із цих чинників на нього впливає.</p>
+<p>Частину відповіді дають опитування українських біженців, які проводив Центр економічної стратегії. Головною причиною виїзду була небезпека, тоді як у рішенні про повернення більшої ваги набувають економічні умови вдома: робота, доходи та житло. З часом дедалі більше біженців знаходять роботу за кордоном, а частка тих, хто віддає перевагу Україні перед країною перебування, зменшується: з 42 % у листопаді 2022 року до 19 % у грудні 2024-го. Проте опитування фіксують думки людей у певний момент і не дають змоги безпосередньо порівняти різні сценарії закінчення війни, відбудови міст і зміни розміру допомоги.</p>
+<p>Для порівняння таких сценаріїв ми використали агентне моделювання. Воно дає змогу сконструювати штучне суспільство, у якому явища макрорівня виникають із рішень і взаємодії окремих агентів. Кожен громадянин у моделі діє за правилами, що визначають, коли виїжджати, куди переїжджати і чи повертатися, а сукупність цих рішень формує міграційні потоки. У моделі дев’ять міст, розташованих на сітці 3 × 3. Лінія фронту проходить на сході, праворуч: східні міста найбільш уразливі до бойових дій, міста в центрі – менше, а західні є безпечними місцями для переїзду. Міста також різняться швидкістю відновлення. Кожен громадянин має заощадження, певний рівень стресу й відчуття безпеки, індивідуальні пороги та коло друзів і близьких. Один крок симуляції відповідає одному дню.</p>
+<figure class="document-figure"><a class="figure-zoom" href="img/main-cycle_ua.svg" target="_blank" rel="noopener"><img src="img/main-cycle_ua.svg" alt="Основний цикл рішень міграції і повернення: бойові дії впливають на міста й громадян, стрес ініціює міграцію, біженці адаптуються в новому місті, частина з них повертається додому." loading="lazy"></a><figcaption><span class="figure-label">Рисунок 1.</span> Основний цикл рішень міграції і повернення: бойові дії впливають на міста й громадян, стрес ініціює міграцію, біженці адаптуються в новому місті, частина з них повертається додому.</figcaption></figure>
+<p>В основу рішення про виїзд з рідного міста покладено теорію стресу Річарда Лазаруса. Інтенсивність бойових дій у моделі змінюється з періодом у чотири місяці. Обстріли, пошкодження майна та від’їзд друзів посилюють стрес. Іноді для того, щоб замислитися про виїзд, достатньо одного з трьох тригерів гострого стресу: тижня обстрілів, значних особистих втрат або від’їзду третини друзів і близьких протягом тижня. Менш значні загрози також можуть накопичуватися, доки їхня сумарна оцінка не перевищить індивідуального порогу.</p>
+<p>Розглядаючи переїзд, громадянин порівнює інші міста й оцінює очікувану якість життя в кожному з них. Найбільшу вагу має безпека, далі – соціальні зв’язки й економічні умови. Відстань зменшує привабливість міста. Ваги цих чинників визначено за даними опитувань. Під впливом сильного стресу вибір стає менш послідовним: громадянин може обрати перший прийнятний варіант. Переїзд потребує грошей, тож у моделі, як і за даними опитувань, ті, хто виїхав, у середньому заможніші за тих, хто залишився.</p>
+<p>Після переїзду на життя біженців впливають три процеси:</p>
+<ul>
+<li><strong>Працевлаштування.</strong> Цільовий рівень зайнятості в моделі становить 40 % у перші 18 місяців і 60 % надалі. Біженці погоджуються на роботу, лише якщо заробіток перевищує розмір допомоги.</li>
+<li><strong>Ностальгія.</strong> Спочатку туга за домом сильна, але з часом слабшає, особливо в тих, хто знайшов роботу й добре адаптувався.</li>
+<li><strong>Адаптація.</strong> Робота й друзі та близькі поруч сприяють адаптації, а стрес і ностальгія її ускладнюють.</li>
+</ul>
+<p>Щодня біженці також оцінюють можливість повернення. Це рішення спирається на теорію перспектив Деніела Канемана й Амоса Тверскі: люди надають втратам більшої ваги, ніж рівноцінним виграшам. У моделі погіршення безпеки на десять балів оцінюється як втрата двадцяти балів, а покращення на десять – як виграш десяти. Біженці порівнюють безпеку, економічні умови та стан рідного міста зі своїм теперішнім становищем. Також враховують ностальгію, рівень адаптації, наявність роботи та стрес. Повернутися можна, лише якщо вистачає грошей на дорогу.</p>
+<figure class="document-figure"><a class="figure-zoom" href="img/decision-to-return_ua.svg" target="_blank" rel="noopener"><img src="img/decision-to-return_ua.svg" alt="Чинники, які сприяють поверненню до рідного міста або стримують його." loading="lazy"></a><figcaption><span class="figure-label">Рисунок 2.</span> Чинники, які сприяють поверненню до рідного міста або стримують його.</figcaption></figure>
+<p>У визначений день бойові дії в моделі припиняються, усі міста стають однаково безпечними й починають діяти повоєнні заходи. В експерименті ми змінювали чотири параметри:</p>
+<ul>
+<li><strong>День закінчення війни:</strong> 50-й, 100-й, 150-й, 200-й або 300-й.</li>
+<li><strong>Відбудова:</strong> після закінчення війни відновлюється 0 %, 50 % або 100 % втраченої інфраструктури.</li>
+<li><strong>Виплата за повернення:</strong> 0, 50 або 100 умовних грошових одиниць, одноразово.</li>
+<li><strong>Допомога за кордоном після війни:</strong> 0, 50 або 100 умовних грошових одиниць на місяць.</li>
+</ul>
+<p>Кожну комбінацію параметрів ми перевірили десять разів. Загалом провели 1 350 прогонів тривалістю один рік і визначили, скільки біженців на останній день перебували в рідних містах.</p>
+<p>У доповіді 2025 року ми назвали ці результати невтішними. Для трьох міст, найближчих до фронту, день закінчення війни пояснював близько третини відмінностей у кількості повернень між прогонами. На відбудову припадало близько 1 %, на виплати за повернення й допомогу разом – менше ніж 0,5 %. Окремі чинники та їхні парні взаємодії не пояснювали приблизно двох третин цих відмінностей.</p>
+<p>У моделі виїзд і повернення від початку підпорядковано різним правилам: громадяни виїжджають під впливом стресу, а повертаються, зваживши можливі виграші та втрати. За таких правил що краще біженці облаштовуються на новому місці й що слабша їхня ностальгія, то менш привабливим стає повернення, особливо коли можливі втрати мають подвійну вагу. За досліджених умов фінансові стимули мало що змінюють. У доповіді 2025 року ми дійшли висновку, що на основі самого лише раціонального рішення українці можуть і не повернутися додому. Варто дослідити й чинники, яких модель не враховує: тимчасові поїздки додому, що можуть відновити емоційні зв’язки, швидке економічне відновлення в Україні або погіршення умов у країнах перебування.</p>
+<p>Модель не прогнозує, скільки українців повернеться. Міста в ній умовні: немає реальних кордонів, країн, ринків житла та спільних рішень родини. Найдовша змодельована війна тривала 300 днів, що значно менше за тривалість реальної. Кожен прогін закінчується на 365-й день, тому за пізнішого закінчення війни для повернення залишається менше часу. Ваги чинників відкалібровано за даними опитувань, а дві закономірності перевірено за емпіричними даними: міста ближче до фронту втрачали більше мешканців, а ті, хто виїхав, були в середньому заможнішими за тих, хто залишився. Перевірити результати моделювання повоєнного повернення на реальних даних поки неможливо. Швидкість деяких процесів, зокрема послаблення ностальгії, задано на основі припущень.</p>
+<p><a href="model.html">Модель можна запустити у вебпереглядачі</a>. Натисніть <strong>Setup</strong>, потім <strong>Go</strong>. Лінія фронту праворуч. Червоні точки позначають громадян, які не розглядають переїзд, помаранчеві – тих, хто обмірковує переїзд, жовті – тих, хто виїхав із рідного міста. Графік <strong>Population</strong> показує зміни чисельності населення міст, а <strong>Refugee Employment</strong> та <strong>Refugee Adaptation</strong> – працевлаштування й адаптацію біженців. Для порівняння раннього й пізнього закінчення війни запустіть модель із параметром <strong>endwar-day</strong> 50, а потім 300, не змінюючи інших налаштувань. Порівняйте кількість громадян, які перебувають у рідних містах наприкінці кожного прогону.</p>
+<p>Ті самі механізми стресу, вибору міста, адаптації та повернення згодом використано в моделі <a href="https://ekartem.github.io/relocation-18-22/index_ua.html">«Виїзд 18-22»</a>.</p>
+<div class="table-wrap"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<tbody>
+<tr>
+<td>Модель</td>
+<td>Біженці: виїзд і повернення (Refugee Relocation, модель 5), 2025</td>
+</tr>
+<tr>
+<td>Тип</td>
+<td>Агентна модель: кожен громадянин ухвалює рішення окремо</td>
+</tr>
+<tr>
+<td>Позначка</td>
+<td>Дослідницька</td>
+</tr>
+<tr>
+<td>Де працює</td>
+<td>NetLogo, у вебпереглядачі</td>
+</tr>
+<tr>
+<td>Що можна змінювати</td>
+<td>Кількість громадян у місті; кількість друзів і близьких; допомогу під час війни; виплату за повернення; день закінчення війни; відбудову, допомогу й виплату за повернення після війни</td>
+</tr>
+<tr>
+<td>Що показує екран</td>
+<td>Дев’ять міст із лінією фронту праворуч; населення, економіку, стрес, зайнятість і адаптацію біженців</td>
+</tr>
+<tr>
+<td>Стан</td>
+<td>Відкалібровано за даними опитувань українських біженців; дві закономірності перевірено на спостереженнях; опубліковано на Zenodo, 2025; розділ у Springer Proceedings in Complexity, 2026</td>
+</tr>
+<tr>
+<td>Додаткові матеріали</td>
+<td><a href="model.html">Запустити модель</a> · <a href="refugee-relocation-research-description_ua.html">Опис дослідження</a> · <a href="refugee-relocation-model-description_ua.html">Опис моделі</a> · <a href="refugee-relocation-presentation.pdf">Слайди (Делфт, 2025)</a> · <a href="https://doi.org/10.5281/zenodo.15823652" target="_blank" rel="noopener">Zenodo</a> · <a href="https://doi.org/10.1007/978-3-032-31712-4_39" target="_blank" rel="noopener">Стаття (DOI)</a></td>
+</tr>
+</tbody>
+</table></div>
+
+</main>
+  <footer class="page-footer">Артем Сердюк · Державний університет «Житомирська політехніка» · Національний університет «Києво-Могилянська академія» · Січень–липень 2025 року</footer>
+</body>
+</html>

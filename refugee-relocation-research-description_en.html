@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Research description of Refugee Relocation: how exit restrictions and their timing affect the population of front-line cities.">
+  <title>Refugee Relocation · Research description</title>
+  <style>
+:root {
+  color-scheme: light;
+  --page: #eef0f4;
+  --paper: #fdfdfb;
+  --ink: #272b35;
+  --muted: #636a7a;
+  --accent: #4a5c8a;
+  --accent-dark: #33426b;
+  --line: #cdd2dd;
+  --soft: #eef1f7;
+  --link: #3c5a8e;
+  --accent-soft: #e7ebf4;
+}
+* { box-sizing: border-box; }
+html { min-width: 320px; background: var(--page); }
+body {
+  margin: 0;
+  padding: 42px 22px;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 12% 8%, rgba(255, 255, 255, 0.70), transparent 30rem),
+    var(--page);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 19px;
+  line-height: 1.62;
+}
+article.document {
+  width: min(100%, 920px);
+  margin: 0 auto;
+  padding: clamp(38px, 7vw, 74px);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: 0 18px 50px rgba(45, 52, 75, 0.10);
+}
+h1, h2, h3 {
+  color: var(--ink);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.18;
+  text-wrap: balance;
+}
+h1 {
+  margin: 0 0 14px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2.25rem, 6vw, 3.75rem);
+  font-weight: 400;
+  letter-spacing: -0.035em;
+}
+h2 {
+  margin: 2.3em 0 0.65em;
+  color: var(--accent-dark);
+  font-size: 1.34rem;
+  font-weight: 750;
+  letter-spacing: -0.012em;
+}
+h3 { margin: 1.8em 0 0.55em; color: #3a4258; font-size: 1.08rem; }
+p { margin: 0 0 1em; }
+ul, ol { padding-left: 1.45em; }
+li { margin: 0.26em 0; }
+a { color: var(--link); text-underline-offset: 0.14em; }
+.document-meta {
+  margin: 0 0 24px;
+  padding-left: 13px;
+  color: var(--muted);
+  border-left: 3px solid var(--accent);
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+code {
+  padding: 0.12em 0.34em;
+  color: #33426b;
+  background: #eef1f7;
+  border-radius: 4px;
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-size: 0.83em;
+}
+.document-figure {
+  margin: 22px 0 28px;
+  padding: 16px;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  break-inside: avoid;
+  overflow-x: auto;
+}
+.document-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+.document-figure img.diagram { min-width: 680px; }
+figcaption {
+  margin-top: 12px;
+  color: var(--muted);
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+.figure-label { color: var(--accent-dark); font-weight: 750; }
+.table-caption { color: var(--muted); font-family: Inter, ui-sans-serif, system-ui, sans-serif; font-size: 0.86rem; }
+.table-wrap { width: 100%; margin: 20px 0 28px; overflow-x: auto; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.86rem;
+  line-height: 1.45;
+}
+.table-wrap--wide table { min-width: 1050px; }
+th, td { padding: 11px 12px; text-align: left; vertical-align: top; border: 1px solid var(--line); }
+th { color: var(--accent-dark); background: var(--soft); font-weight: 750; }
+tbody tr:nth-child(even) td { background: #f8f9fc; }
+@media (max-width: 640px) {
+  body { padding: 14px; font-size: 18px; }
+  article.document { padding: 30px 20px; border-radius: 13px; }
+  .document-figure { margin-inline: -8px; padding: 9px; }
+}
+@media print {
+  @page { size: A4; margin: 18mm; }
+  html, body { background: #ffffff; }
+  body { padding: 0; color: #000000; font-size: 10.5pt; }
+  article.document { width: auto; padding: 0; border: 0; border-radius: 0; box-shadow: none; }
+  h2, h3 { break-after: avoid; }
+  .document-figure { padding: 0; border: 0; overflow: visible; }
+  .document-figure img.diagram { min-width: 0; }
+  a { color: inherit; text-decoration: none; }
+}
+  .site-bar { width:min(1080px,calc(100% - 32px)); margin:20px auto 0; display:flex; align-items:center; justify-content:space-between; gap:14px; font-size:.9rem; }
+.site-bar > a { color:var(--accent); font-weight:700; white-space:nowrap; text-decoration:none; }
+.site-bar > a:hover { text-decoration:underline; }
+.site-bar .lang-switch { display:inline-flex; gap:3px; padding:3px; background:#fff; border:1px solid var(--line); border-radius:999px; }
+.site-bar .lang-opt { display:inline-flex; min-width:58px; min-height:30px; align-items:center; justify-content:center; padding:0 13px; color:var(--accent); border-radius:999px; font-size:.75rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; text-decoration:none; }
+.site-bar .lang-opt:hover { background:var(--accent-soft); }
+.site-bar .lang-opt[aria-current] { color:#fff; background:var(--accent); }
+@media print { .site-bar { display:none; } }
+
+.doc-byline{display:block;margin:0 0 26px;color:var(--muted);font-family:Inter,ui-sans-serif,system-ui,sans-serif;font-size:.88rem;line-height:1.5;padding-left:13px;border-left:3px solid var(--accent)}
+/* type-scale-112 */
+@media screen { html { font-size:112.5%; } }
+</style>
+</head>
+<body>
+<nav class="site-bar" aria-label="Document navigation">
+    <a href="index.html">← Overview</a>
+    <div class="lang-switch" role="group" aria-label="Language">
+      <a class="lang-opt" href="refugee-relocation-research-description_en.html" hreflang="en" lang="en" title="English" aria-current="page">EN</a>
+      <a class="lang-opt" href="refugee-relocation-research-description_ua.html" hreflang="uk" lang="uk" title="Українська">UA</a>
+    </div>
+  </nav>
+  <article class="document">
+<h1>Refugee Relocation · Research description</h1>
+<p class="doc-byline">Artem Serdyuk · Zhytomyr Polytechnic State University · National University of Kyiv-Mohyla Academy · <a href="mailto:a.serdiuk@ukma.edu.ua">a.serdiuk@ukma.edu.ua</a> · January–July 2025</p>
+<p><strong>The problem.</strong> Since the start of russia’s full-scale invasion, millions of Ukrainians have left the country. Their return matters for Ukraine’s recovery, but it is unclear which post-war policies could facilitate it.</p>
+<p><strong>The question.</strong> How can refugee return be facilitated? Specifically, how do the timing of the war’s end, infrastructure rebuilding, payments for returning and allowances abroad affect the number of refugees who return home?</p>
+<p><strong>The method.</strong> Our agent-based model of nine cities separates two decisions: leaving under stress (the escape model) and returning after comparing conditions at home with those in the host city (the return model). In the return decision, losses weigh twice as much as gains. The decision weights are calibrated with Ukrainian refugee survey data. We ran a full factorial experiment of 1,350 runs and applied two sensitivity-analysis methods.</p>
+<p><strong>Results.</strong> The day the war ends explains far more of the variance in simulated returns than any of the tested policies. Rebuilding explains a small share, and financial measures very little. First- and second-order effects leave most of the variance unexplained.</p>
+<h2 id="the-problem">1. The problem</h2>
+<p>Estimates cited in our 2025 presentation put the number of Ukrainians abroad at six to ten million. Many left within weeks of the full-scale invasion, under threat of attack. Their return is likely to be gradual and will depend on individual and household decisions.</p>
+<p>Most agent-based models of migration focus on initial displacement rather than return migration. Yet fleeing an immediate threat is not the same as returning after finding work, enrolling children in school and building new social ties. Rebuilding, return payments and financial support abroad may influence the decision to return. Policymakers cannot, however, choose when the war ends. Since there are no data on post-war return yet, a simulation offers a way to compare these factors under controlled conditions.</p>
+<p>In 2025, we set three goals: to build a credible model of refugee decision-making, to generate a credible refugee population that reproduces observed patterns of displacement, and to use this generated population to find the factors that matter for return.</p>
+<h2 id="theoretical-framework">2. Theoretical framework</h2>
+<p>The model draws on four approaches to migration and decision-making under stress.</p>
+<p><strong>Transactional theory of stress.</strong> Richard S. Lazarus and Susan Folkman describe stress as the result of two appraisals: whether a situation is a threat, and whether a person has the resources to cope with it (Lazarus and Folkman, 1984). In the model, acute stress triggers (shelling, damage, the departure of friends) and chronic stress factors (danger, poverty, isolation) raise stress until a citizen considers leaving.</p>
+<p><strong>Decision-making under stress.</strong> Katrin Starcke and Matthias Brand reviewed studies of how stress affects decisions. Acute stress can make people stop searching for information early and take the first acceptable option; intense or prolonged stress can make choices less consistent (Starcke and Brand, 2012). The model represents this with decision noise: the random component of destination choice grows as stress rises.</p>
+<p><strong>Prospect theory.</strong> Daniel Kahneman and Amos Tversky showed that people judge outcomes as gains or losses relative to a reference point, and that losses weigh more than equal gains (Kahneman and Tversky, 1979). In the model, a refugee judges return against her present situation, and every loss counts twice.</p>
+<p><strong>Push and pull factors and social support.</strong> Migration research separates push factors, which drive people away from a place, from pull factors, which attract them to another place. Friends and family provide financial support and make destinations more attractive. In the model, insecurity pushes citizens to leave during the war, while economic conditions and the state of the home city pull refugees back.</p>
+<p>What sets the model apart is the asymmetry between leaving and returning. Leaving is a response to stress; return is an evaluation of alternatives in which potential losses weigh more. We study what this difference means for policies that aim to facilitate return.</p>
+<h2 id="research-questions">3. Research questions</h2>
+<ol type="1">
+<li>How do the day the war ends, the share of infrastructure rebuilt, a one-time payment for returning and the allowance abroad affect the number of refugees who return?</li>
+<li>Do these factors act independently or in combination?</li>
+<li>How do safety, economic and social considerations differ between the decision to leave and the decision to return?</li>
+</ol>
+<p>The study is exploratory: we did not record hypotheses before the experiment.</p>
+<h2 id="method">4. Method</h2>
+<p><strong>The model.</strong> Nine abstract cities form a three-by-three grid, with the front line on the eastern side. A city’s column sets its war exposure, and its row sets its recovery rate. All cities start with the same population. Citizens have savings, a sense of safety, stress, personal thresholds and friends and family. One simulation step is one day; war hostilities follow a 120-day cycle. Acute stress triggers or accumulated pressures can prompt citizens to consider leaving. They evaluate destinations by safety, economic conditions, social ties and distance, and they must be able to pay for the move. Refugees look for work, receive a means-tested allowance, adapt and gradually feel less nostalgia. Every day they consider return. On a set day, fighting stops, all cities become equally safe, a set share of lost infrastructure is restored, and post-war payments and allowances take effect. The model description gives more detail.</p>
+<p><strong>Calibration.</strong> We calibrated the decision weights with survey data, mainly the second and fourth waves of the Centre for Economic Strategy research on Ukrainian refugees (Mykhailyshyna et al., 2023, 2025):</p>
+<ul>
+<li>Factors affecting the decision to flee and the choice of destination (second wave) gave the weights for safety (0.83), social ties (0.33), the economy (0.22) and distance (0.14).</li>
+<li>Factors affecting the wish to return (fourth wave) gave the weights for the economy (0.40), safety (0.37) and the restoration of the home city (0.16).</li>
+<li>Refugee employment over time was fitted with a logistic curve, y = 16 / (1 + e^(23.79 − x)) + 40, where x is months abroad and y is the percentage employed. The model’s target rates are 40% for the first 18 months and 60% after that.</li>
+<li>Nostalgia, measured in the surveys as the preference for Ukraine over the host country, fell from 42% to 19% between November 2022 and December 2024 and was fitted with a straight line, y = −0.9x + 48.65. In the model, nostalgia starts at 50–70 points and fades over about two years.</li>
+</ul>
+<p>The weights in the combined score that prompts a citizen to consider moving (3.7 for shelling, 3.3 for damage, 4.2 for departing friends and 5.8 for low safety) reflect the factor structure of the War Trauma Exposure Scale (Özüorçun Küçükertan and Karancı, 2023) and the importance of safety in the decision to leave. The loss-aversion coefficient (lambda) is set at 2, following Kahneman and Tversky.</p>
+<p><strong>Validation.</strong> We used visual validation: we compared two patterns generated by the model with empirical observations:</p>
+<ul>
+<li><em>Relocation pattern.</em> With cities of equal size, the model reproduced the gradient observed in the first three months after the full-scale invasion began: the closer a city was to the front, the larger the share of its population that left.</li>
+<li><em>Wealth distribution.</em> In a city next to the front, those who left came mainly from the wealthier part of the population, as the surveys report for Ukrainian refugees.</li>
+</ul>
+<p>Post-war return has not been validated against empirical data.</p>
+<p><strong>Experiment.</strong> We varied four parameters in a full factorial design: the day the war ends (50, 100, 150, 200, 300), the share of infrastructure rebuilt (0, 50, 100%), a one-time payment for returning (0, 50, 100 monetary units) and the monthly allowance abroad after the war (0, 50, 100). During the war, the allowance was 50 and there was no return payment. Each city had 100 citizens, each with five friends and family members. Each combination was run 10 times for 365 days, 1,350 runs in total. The output was the number of refugees back in their home cities on day 365.</p>
+<p><strong>Analysis.</strong> We first ran a one-factor-at-a-time (OFAT) sensitivity analysis, which varies one parameter while keeping the others fixed. We then estimated Sobol sensitivity indices to measure how much single parameters (first-order effects) and their pairwise interactions (second-order effects) add to the variance of the outcome.</p>
+<h2 id="results">5. Results</h2>
+<p>The chapter (Serdyuk, 2026) gives the detailed results and tables.</p>
+<figure class="document-figure"><img src="img/sobol_en.png" alt="Sensitivity analysis results: share of variance in returns to the three cities nearest the front explained by each parameter (first-order effects). Delft slides, 2025." loading="lazy"><figcaption><span class="figure-label">Figure 1.</span> Sensitivity analysis results: share of variance in returns to the three cities nearest the front explained by each parameter (first-order effects). Delft slides, 2025.</figcaption></figure>
+<p><strong>Q1. Which factors matter most?</strong> The day the war ends was the most influential parameter in both analyses. In the OFAT analysis, it explained about a fifth of the variance in returns and about three-fifths of the variance in the number of citizens still displaced. In the Sobol analysis of the three cities nearest the front, it explained about a third of the variance in returns. Rebuilding explained about 1%, and the return payment and allowance together less than 0.5%.</p>
+<figure class="document-figure"><img src="img/returns-by-war-end_en.png" alt="End-war day and rebuilding percentage affecting returns: returns by the day the war ends, for 0%, 50% and 100% rebuilding. Delft slides, 2025." loading="lazy"><figcaption><span class="figure-label">Figure 2.</span> End-war day and rebuilding percentage affecting returns: returns by the day the war ends, for 0%, 50% and 100% rebuilding. Delft slides, 2025.</figcaption></figure>
+<p><strong>Q2. Interactions between factors.</strong> Pairwise interactions explained about 2.5% of the variance in total. The largest was the interaction between the day the war ended and the extent of rebuilding. First- and second-order effects together explained just over a third of the variance. The analysis did not separate the shares of higher-order interactions and stochastic variation in the rest.</p>
+<p><strong>Q3. Leaving and returning.</strong> By design, safety weighs most in the decision to leave, while economic conditions and the state of the home city weigh more in the decision to return; these weights come from the surveys. Loss aversion, employment, adaptation and fading nostalgia may hold refugees back. In the model, longer displacement goes together with weaker responses to single policies.</p>
+<p>Our 2025 presentation concluded that Ukrainians might not come home on the basis of rational decision making alone. Under the tested conditions, the model suggests that single financial measures can do little to facilitate return after a long war. As next steps, we proposed adding temporary visits home, emotional triggers of return and worsening conditions in host cities.</p>
+<h2 id="limitations">Limitations</h2>
+<p>The cities are abstract. There are no real borders, routes, countries or housing markets; distance is the straight line between cities. The decision maker is an individual, not a household, although in the surveys families often decide together.</p>
+<p>The longest war in the experiment lasts 300 days, much shorter than the real war. All runs end on day 365, which leaves only 65 days for return when the war ends on day 300. The estimated influence of the end-war day may therefore mix the length of the war with the time left for return. We did not separate these effects.</p>
+<p>Rebuilding happens at once when the war ends. Several rates of change, including adaptation and the fading of nostalgia, are assumptions. Validation was limited to two visual comparisons of displacement patterns, not return. The results describe the behavior of the model, not the expected number of Ukrainians who will return.</p>
+<h2 id="research-status-and-outputs">6. Research status and outputs</h2>
+<p>The model and its full ODD protocol (a standard description of agent-based models) are published on Zenodo (<a href="https://doi.org/10.5281/zenodo.15823652" target="_blank" rel="noopener" class="uri">https://doi.org/10.5281/zenodo.15823652</a>). The study was presented at the Social Simulation Conference in Delft on 29 August 2025 (slides). The chapter is published in Springer Proceedings in Complexity (<a href="https://doi.org/10.1007/978-3-032-31712-4_39" target="_blank" rel="noopener" class="uri">https://doi.org/10.1007/978-3-032-31712-4_39</a>). An earlier version of the model was presented at a conference at the National University of Kyiv-Mohyla Academy in February 2025. The model’s mechanisms for stress, destination choice, adaptation and return were later reused in <a href="https://ekartem.github.io/relocation-18-22/">Relocation 18-22</a>.</p>
+<p>Several questions remain open. Do short visits home change the decision to return? How do families decide together? What happens to return when conditions in host countries get worse?</p>
+<h2 id="references">References</h2>
+<p>Kahneman, D., &amp; Tversky, A. (1979). Prospect theory: An analysis of decision under risk. <em>Econometrica</em>, 47(2), 263–291. <a href="https://doi.org/10.2307/1914185" target="_blank" rel="noopener" class="uri">https://doi.org/10.2307/1914185</a></p>
+<p>Lazarus, R. S., &amp; Folkman, S. (1984). <em>Stress, appraisal, and coping</em>. Springer.</p>
+<p>Mykhailyshyna, D., Samoiliuk, M., &amp; Tomilina, M. (2023). <em>Refugees from Ukraine: Who are they, how many are there and how to return them?</em> Centre for Economic Strategy. <a href="https://ces.org.ua/wp-content/uploads/2023/09/refugees.pdf" target="_blank" rel="noopener" class="uri">https://ces.org.ua/wp-content/uploads/2023/09/refugees.pdf</a></p>
+<p>Mykhailyshyna, D., Samoiliuk, M., Tomilina, M., Myronenko, O., Levchenko, Y., &amp; Vyshlinsky, H. (2025). <em>Ukrainian refugees after three years abroad: How many and who will return? Fourth wave of research</em>. Centre for Economic Strategy. <a href="https://ces.org.ua/wp-content/uploads/2025/03/ukrainian-refugees.-fourth-wave.pdf" target="_blank" rel="noopener" class="uri">https://ces.org.ua/wp-content/uploads/2025/03/ukrainian-refugees.-fourth-wave.pdf</a></p>
+<p>Özüorçun Küçükertan, N., &amp; Karancı, A. N. (2023). A study for scale development: War Trauma Exposure Scale. <em>AYNA Klinik Psikoloji Dergisi</em>, 10(2), 265–293. <a href="https://doi.org/10.31682/ayna.1202068" target="_blank" rel="noopener" class="uri">https://doi.org/10.31682/ayna.1202068</a></p>
+<p>Serdyuk, A. (2025). <em>Netlogo Relocation Model 5</em> [Model and ODD]. Zenodo. <a href="https://doi.org/10.5281/zenodo.15823652" target="_blank" rel="noopener" class="uri">https://doi.org/10.5281/zenodo.15823652</a></p>
+<p>Serdyuk, A. (2026). Beyond Economic Factors: Agent-Based Modeling of Ukrainian Refugee Decision-Making. In <em>Advances in Social Simulation</em> (Springer Proceedings in Complexity). Springer. <a href="https://doi.org/10.1007/978-3-032-31712-4_39" target="_blank" rel="noopener" class="uri">https://doi.org/10.1007/978-3-032-31712-4_39</a></p>
+<p>Starcke, K., &amp; Brand, M. (2012). Decision making under stress: A selective review. <em>Neuroscience &amp; Biobehavioral Reviews</em>, 36(4), 1228–1248.</p>
+
+</article>
+</body>
+</html>

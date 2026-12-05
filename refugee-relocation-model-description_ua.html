@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Опис агентної моделі «Біженці: виїзд і повернення»: міграція під час війни за обмежень на виїзд.">
+  <title>Біженці: виїзд і повернення · Опис моделі</title>
+  <style>
+:root {
+  color-scheme: light;
+  --page: #eef0f4;
+  --paper: #fdfdfb;
+  --ink: #272b35;
+  --muted: #636a7a;
+  --accent: #4a5c8a;
+  --accent-dark: #33426b;
+  --line: #cdd2dd;
+  --soft: #eef1f7;
+  --link: #3c5a8e;
+  --accent-soft: #e7ebf4;
+}
+* { box-sizing: border-box; }
+html { min-width: 320px; background: var(--page); }
+body {
+  margin: 0;
+  padding: 42px 22px;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 12% 8%, rgba(255, 255, 255, 0.70), transparent 30rem),
+    var(--page);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 19px;
+  line-height: 1.62;
+}
+article.document {
+  width: min(100%, 920px);
+  margin: 0 auto;
+  padding: clamp(38px, 7vw, 74px);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: 0 18px 50px rgba(45, 52, 75, 0.10);
+}
+h1, h2, h3 {
+  color: var(--ink);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.18;
+  text-wrap: balance;
+}
+h1 {
+  margin: 0 0 14px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2.25rem, 6vw, 3.75rem);
+  font-weight: 400;
+  letter-spacing: -0.035em;
+}
+h2 {
+  margin: 2.3em 0 0.65em;
+  color: var(--accent-dark);
+  font-size: 1.34rem;
+  font-weight: 750;
+  letter-spacing: -0.012em;
+}
+h3 { margin: 1.8em 0 0.55em; color: #3a4258; font-size: 1.08rem; }
+p { margin: 0 0 1em; }
+ul, ol { padding-left: 1.45em; }
+li { margin: 0.26em 0; }
+a { color: var(--link); text-underline-offset: 0.14em; }
+.document-meta {
+  margin: 0 0 24px;
+  padding-left: 13px;
+  color: var(--muted);
+  border-left: 3px solid var(--accent);
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+code {
+  padding: 0.12em 0.34em;
+  color: #33426b;
+  background: #eef1f7;
+  border-radius: 4px;
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-size: 0.83em;
+}
+.document-figure {
+  margin: 22px 0 28px;
+  padding: 16px;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  break-inside: avoid;
+  overflow-x: auto;
+}
+.document-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+.document-figure img.diagram { min-width: 680px; }
+figcaption {
+  margin-top: 12px;
+  color: var(--muted);
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+.figure-label { color: var(--accent-dark); font-weight: 750; }
+.table-caption { color: var(--muted); font-family: Inter, ui-sans-serif, system-ui, sans-serif; font-size: 0.86rem; }
+.table-wrap { width: 100%; margin: 20px 0 28px; overflow-x: auto; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.86rem;
+  line-height: 1.45;
+}
+.table-wrap--wide table { min-width: 1050px; }
+th, td { padding: 11px 12px; text-align: left; vertical-align: top; border: 1px solid var(--line); }
+th { color: var(--accent-dark); background: var(--soft); font-weight: 750; }
+tbody tr:nth-child(even) td { background: #f8f9fc; }
+@media (max-width: 640px) {
+  body { padding: 14px; font-size: 18px; }
+  article.document { padding: 30px 20px; border-radius: 13px; }
+  .document-figure { margin-inline: -8px; padding: 9px; }
+}
+@media print {
+  @page { size: A4; margin: 18mm; }
+  html, body { background: #ffffff; }
+  body { padding: 0; color: #000000; font-size: 10.5pt; }
+  article.document { width: auto; padding: 0; border: 0; border-radius: 0; box-shadow: none; }
+  h2, h3 { break-after: avoid; }
+  .document-figure { padding: 0; border: 0; overflow: visible; }
+  .document-figure img.diagram { min-width: 0; }
+  a { color: inherit; text-decoration: none; }
+}
+  .site-bar { width:min(1080px,calc(100% - 32px)); margin:20px auto 0; display:flex; align-items:center; justify-content:space-between; gap:14px; font-size:.9rem; }
+.site-bar > a { color:var(--accent); font-weight:700; white-space:nowrap; text-decoration:none; }
+.site-bar > a:hover { text-decoration:underline; }
+.site-bar .lang-switch { display:inline-flex; gap:3px; padding:3px; background:#fff; border:1px solid var(--line); border-radius:999px; }
+.site-bar .lang-opt { display:inline-flex; min-width:58px; min-height:30px; align-items:center; justify-content:center; padding:0 13px; color:var(--accent); border-radius:999px; font-size:.75rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; text-decoration:none; }
+.site-bar .lang-opt:hover { background:var(--accent-soft); }
+.site-bar .lang-opt[aria-current] { color:#fff; background:var(--accent); }
+@media print { .site-bar { display:none; } }
+
+.doc-byline{display:block;margin:0 0 26px;color:var(--muted);font-family:Inter,ui-sans-serif,system-ui,sans-serif;font-size:.88rem;line-height:1.5;padding-left:13px;border-left:3px solid var(--accent)}
+/* type-scale-112 */
+@media screen { html { font-size:112.5%; } }
+</style>
+</head>
+<body>
+<nav class="site-bar" aria-label="Document navigation">
+    <a href="index_ua.html">← До огляду</a>
+    <div class="lang-switch" role="group" aria-label="Мова">
+      <a class="lang-opt" href="refugee-relocation-model-description_en.html" hreflang="en" lang="en" title="English">EN</a>
+      <a class="lang-opt" href="refugee-relocation-model-description_ua.html" hreflang="uk" lang="uk" title="Українська" aria-current="page">UA</a>
+    </div>
+  </nav>
+  <article class="document">
+<h1>Біженці: виїзд і повернення · Опис моделі</h1>
+<p class="doc-byline">Артем Сердюк · Державний університет «Житомирська політехніка» · Національний університет «Києво-Могилянська академія» · <a href="mailto:a.serdiuk@ukma.edu.ua">a.serdiuk@ukma.edu.ua</a> · Січень–липень 2025 року</p>
+<p>Опис відповідає версії моделі, опублікованій на Zenodo (<a href="https://doi.org/10.5281/zenodo.15823652" target="_blank" rel="noopener" class="uri">https://doi.org/10.5281/zenodo.15823652</a>, «Netlogo Relocation Model 5», липень 2025 року). Там само доступний повний опис за протоколом ODD (Overview, Design concepts, Details) – стандартним форматом документування агентних моделей. Стислий опис нижче спирається на ODD, вкладку Info та, у разі розбіжностей, на код моделі. Модель реалізовано в NetLogo 6.4. Її також можна запустити у вебпереглядачі, але в цій версії неможливо експортувати журнал подій. Механізми стресу, вибору міста, адаптації та повернення згодом використано в моделі <a href="https://ekartem.github.io/relocation-18-22/index_ua.html">«Виїзд 18-22»</a>.</p>
+<h2 id="для-чого-створено-модель">Для чого створено модель</h2>
+<p>«Біженці: виїзд і повернення» – агентна модель міграції, спричиненої війною. Кожен громадянин представлений окремим агентом, який діє за визначеними правилами. Міграційні потоки виникають із рішень і взаємодії цих агентів. Щодня громадянин може залишитися, виїхати до іншого міста або повернутися додому, якщо він уже виїхав.</p>
+<p>Модель дає змогу оцінити, як відбудова, виплати за повернення та допомога в містах перебування впливають на зворотну міграцію після війни і наскільки їхній вплив залежить від часу закінчення війни. Модель розрізняє два рішення: виїзд під впливом стресу та повернення після порівняння умов вдома й у місті перебування, коли втрати мають більшу вагу, ніж виграші.</p>
+<h2 id="середовище-моделі">Середовище моделі</h2>
+<p>Дев’ять міст розташовано на сітці 3 × 3. Лінія фронту проходить уздовж східного (правого) краю. Розташування міста за стовпцем визначає його вразливість до бойових дій: 1 (низька), 2 (середня) або 3 (висока, східний стовпець). Рядок визначає швидкість відновлення: 1 (низька), 2 (середня) або 3 (висока). Окрема кнопка дає змогу перенести лінію фронту до іншого краю сітки й відповідно змінити вразливість міст.</p>
+<p>На початку всі міста мають однакову кількість громадян (<code>number-of-citizens</code>) та 50–100 одиниць інфраструктури (<code>facilities</code>) на громадянина. Імовірність руйнувань у східних містах зростає з інтенсивністю бойових дій. Щодня міста відновлюють близько 0,03 % своїх ресурсів пропорційно до частки початкового населення, яка в них залишилася, з випадковим відхиленням ±15 %. У вихідному описі річний показник відновлення за збереження всього населення оцінено приблизно у 15 %. Що більше громадян виїжджає, то повільніше відновлюється місто.</p>
+<p>Один крок симуляції відповідає одному дню. Інтенсивність бойових дій (<code>hostilities</code>) набуває значень 0, 1 або 2 і змінюється за синусоїдою з періодом 120 днів, оновлюючись раз на сім днів. Війна закінчується в день, заданий параметром <code>endwar-day</code>, або після натискання кнопки <strong>End War</strong>.</p>
+<h2 id="громадяни">Громадяни</h2>
+<p>Кожен громадянин має:</p>
+<ul>
+<li>заощадження (економічний стан), задані нормальним розподілом із середнім 300 і стандартним відхиленням 200; значення обмежено діапазоном 0–500;</li>
+<li>відчуття безпеки (0–100), нижче в більш уразливих містах, і рівень стресу (0–100);</li>
+<li>індивідуальні пороги прийнятного рівня безпеки, власних заощаджень, заощаджень друзів і близьких та соціальної ізоляції;</li>
+<li>поріг рішення про переїзд (<code>movement-threshold</code>), заданий нормальним розподілом із середнім 8 і стандартним відхиленням 3; поріг вищий у тих, хто має більше заощаджень і більше друзів і близьких поруч;</li>
+<li>коло друзів і близьких у тому самому місті (<code>friends-and-family</code>); ці зв’язки зберігаються після переїзду.</li>
+</ul>
+<p>Громадяни матеріально підтримують друзів і близьких у тому самому місті. Якщо заощадження когось із друзів чи близьких падають нижче прийнятного рівня, а власні заощадження громадянина перевищують його особистий поріг, він передає йому 10 % своїх заощаджень.</p>
+<h2 id="стрес-і-рішення-про-виїзд">Стрес і рішення про виїзд</h2>
+<p>Модель спирається на транзакційну теорію стресу Річарда Лазаруса і Сьюзен Фолкман: людина оцінює загрозу та ресурси, які має для її подолання (Lazarus and Folkman, 1984).</p>
+<p>Хронічний стрес зростає, коли заощадження або відчуття безпеки падають нижче прийнятного для громадянина рівня чи коли поруч замало друзів і близьких. У тих, хто залишився в рідному місті, стрес також залежить від вразливості міста й інтенсивності бойових дій. Після війни він поступово зменшується.</p>
+<p>До думки про виїзд може спонукати кожен із трьох тригерів гострого стресу: сім і більше днів обстрілів протягом тижня, особисті втрати, що перевищують половину заощаджень, або від’їзд третини друзів і близьких протягом тижня. Якщо жоден із цих тригерів не спрацьовує, модель поєднує слабші сигнали в сумарну оцінку з такими вагами: обстріли (3,7), особисті втрати (3,3), від’їзд друзів і близьких (4,2), низьке відчуття безпеки (5,8). Ваги визначено з урахуванням факторної структури Шкали впливу травматичних подій війни (War Trauma Exposure Scale; Özüorçun Küçükertan and Karancı, 2023) та важливості безпеки для рішення про виїзд. Коли сумарна оцінка сягає індивідуального порогу, громадянин починає розглядати переїзд.</p>
+<figure class="document-figure"><a class="figure-zoom" href="img/decision-to-leave_ua.svg" target="_blank" rel="noopener"><img src="img/decision-to-leave_ua.svg" alt="Стрес і рішення про виїзд: тригери гострого стресу, хронічний стрес, оцінювання очікуваної якості життя в інших містах і перевірка наявності коштів." loading="lazy"></a><figcaption><span class="figure-label">Рисунок 1.</span> Стрес і рішення про виїзд: тригери гострого стресу, хронічний стрес, оцінювання очікуваної якості життя в інших містах і перевірка наявності коштів.</figcaption></figure>
+<h2 id="вибір-міста-призначення">Вибір міста призначення</h2>
+<p>Громадянин, який розглядає переїзд, порівнює кожне інше місто зі своїм і оцінює очікувану якість життя в ньому за формулою:</p>
+<p>очікувана привабливість = (економічна оцінка − власна економічна оцінка) × 0,22 + (оцінка безпеки − власна оцінка безпеки) × 0,83 + (соціальна оцінка − власна соціальна оцінка) × 0,33 − відстань × 0,14 + шум рішення</p>
+<p>Оцінки нормовано до діапазону 0–1 відносно найкращого міста. Соціальна оцінка залежить від кількості друзів і близьких у місті призначення. Ваги визначено за даними другої хвилі опитування українських біженців Центру економічної стратегії (Mykhailyshyna et al., 2023). Шум рішення (випадкова складова оцінки) зростає разом зі стресом. Так у моделі відтворено схильність людей у стані гострого стресу швидше припиняти пошук і обирати перший прийнятний варіант (Starcke and Brand, 2012).</p>
+<p>Далі громадянин перевіряє, чи вистачає заощаджень на переїзд (перевірка наявності коштів). Що сильніший стрес, то меншої суми йому достатньо, щоб наважитися виїхати. Якщо грошей не вистачає, він залишається, а рівень стресу зростає на 10 балів. У разі переїзду громадянин сплачує вартість дороги, що залежить від відстані, втрачає 20 % решти заощаджень, його стрес зростає на 15–24 бали. Повторний переїзд можливий не раніше ніж через 30 днів.</p>
+<h2 id="життя-біженців">Життя біженців</h2>
+<p>У моделі біженцем вважається кожен, хто живе поза рідним містом, незалежно від того, чи перетнув він кордон. Щодня відбуваються чотири процеси:</p>
+<ul>
+<li><strong>Працевлаштування.</strong> Цільова частка працевлаштованих біженців становить 40 % у перші 18 місяців і 60 % надалі, з урахуванням даних четвертої хвилі опитування Центру економічної стратегії (Mykhailyshyna et al., 2025). Заробіток за пропозицією роботи становить 0,4–1,2 одиниці на день. Біженець погоджується на роботу, лише якщо заробіток перевищує щоденний розмір допомоги. Якщо зайнятість перевищує цільовий рівень, частина біженців втрачає роботу.</li>
+<li><strong>Допомога.</strong> Безробітні біженці отримують щомісячну допомогу (<code>refugee-monthly-allowance</code>). Її розмір залежить від заощаджень: повна сума – якщо заощаджень менше ніж 50 одиниць; 80 % – за 50–99; 50 % – за 100–199; 20 % – за 200–299. За наявності 300 одиниць і більше допомоги не надають. Допомогу виплачують з ресурсів міста перебування, тому що більше в ньому біженців, то менше ресурсів залишається на відбудову.</li>
+<li><strong>Ностальгія</strong> (<code>nostalgia-level</code>). Початковий рівень після переїзду становить 50–70 балів і протягом приблизно двох років знижується на дві третини. У працевлаштованих і добре адаптованих біженців ностальгія слабшає швидше; модель також враховує випадкові індивідуальні відхилення. Швидкість цього процесу визначено з урахуванням того, що частка біженців, які віддавали перевагу Україні перед країною перебування, зменшилася з 42 % у листопаді 2022 року до 19 % у грудні 2024-го.</li>
+<li><strong>Адаптація</strong> (від −100 до +100). Рівень адаптації зростає завдяки роботі та присутності друзів і близьких. Стрес і сильна ностальгія його знижують.</li>
+</ul>
+<p>Стрес біженців також зростає через нестачу грошей, безробіття, ізоляцію і ностальгію та зменшується завдяки адаптації і роботі.</p>
+<h2 id="рішення-про-повернення">Рішення про повернення</h2>
+<p>Рішення про повернення додому спирається на теорію перспектив: люди оцінюють можливі виграші та втрати відносно свого теперішнього становища, надаючи втратам більшої ваги, ніж рівноцінним виграшам (Kahneman and Tversky, 1979). Біженець порівнює рідне місто з містом перебування за такими чинниками:</p>
+<ul>
+<li>зміна безпеки, з вагою 0,37;</li>
+<li>зміна економічних умов, з вагою 0,40;</li>
+<li>зміна кількості друзів і близьких поруч, з вагою 0;</li>
+<li>ступінь відновлення рідного міста понад прийнятний для біженця рівень, з вагою 0,16.</li>
+</ul>
+<p>Погіршення оцінюється з подвійною вагою (неприйняття втрат), а покращення – зі звичайною. Ностальгія, нестача грошей і високий стрес спонукають до повернення; адаптація та працевлаштування його стримують. Нестачу грошей і стрес враховують, якщо відповідні показники виходять за індивідуальні межі. Ваги чинників порівняння визначено за даними четвертої хвилі опитування Центру економічної стратегії.</p>
+<p>Сумарну оцінку порівнюють із порогом повернення. Його щоразу визначають за нормальним розподілом із середнім 2 і стандартним відхиленням 1; поріг вищий у тих, хто має більше заощаджень і більше друзів і близьких. Біженець може повернутися, якщо від останнього переїзду минуло щонайменше 30 днів, а заощаджень разом із виплатою за повернення (<code>pay-for-return</code>) достатньо для оплати дороги. Після повернення біженець знову стає мешканцем рідного міста й може виїхати, якщо умови погіршаться.</p>
+<figure class="document-figure"><a class="figure-zoom" href="img/decision-to-return_ua.svg" target="_blank" rel="noopener"><img src="img/decision-to-return_ua.svg" alt="Рішення про повернення: чинники виштовхування в місті перебування, чинники притягання вдома, неприйняття втрат і перевірка наявності коштів." loading="lazy"></a><figcaption><span class="figure-label">Рисунок 2.</span> Рішення про повернення: чинники виштовхування в місті перебування, чинники притягання вдома, неприйняття втрат і перевірка наявності коштів.</figcaption></figure>
+<h2 id="закінчення-війни">Закінчення війни</h2>
+<p>У день, заданий параметром <code>endwar-day</code>, або після натискання <strong>End War</strong> бойові дії припиняються, усі міста отримують найнижчий рівень вразливості й стають однаково безпечними. Показники накопичених руйнувань обнуляються, починають діяти повоєнні заходи. Розмір допомоги визначає <code>post-war-refugee-allowance</code>, виплату за повернення – <code>post-war-return-payment</code>, а частку відновлених ресурсів міста – <code>rebuild-percentage</code>.</p>
+<h2 id="експерименти">Експерименти</h2>
+<p>У файлі моделі є дванадцять експериментів BehaviorSpace. Основний («Sobol Analysis») має повний факторний план із чотирма параметрами: <code>endwar-day</code> (50, 100, 150, 200, 300), <code>rebuild-percentage</code> (0, 50, 100), <code>post-war-return-payment</code> (0, 50, 100) і <code>post-war-refugee-allowance</code> (0, 50, 100). Під час війни допомога становить 50 одиниць, виплати за повернення немає. На початку в кожному місті 100 громадян, кожен має п’ятьох друзів і близьких. Для кожної комбінації виконано 10 прогонів тривалістю 365 днів, загалом 1 350 прогонів. Модель фіксує кількість біженців, які повернулися до кожного міста, чисельність населення міст і загальну кількість переміщених громадян.</p>
+<h2 id="як-користуватися-моделлю">Як користуватися моделлю</h2>
+<p>Натисніть <strong>Setup</strong>, щоб створити міста та їхніх громадян. Натисніть <strong>Go</strong>, щоб запустити симуляцію, і ще раз, щоб призупинити її.</p>
+<p><strong>Повзунки</strong></p>
+<ul>
+<li><strong>number-of-citizens</strong> (100–1000) – кількість громадян у кожному місті. Загальна чисельність населення вдев’ятеро більша.</li>
+<li><strong>friends-and-family</strong> (1–10, за замовчуванням 5) – кількість друзів і близьких кожного громадянина.</li>
+<li><strong>refugee-monthly-allowance</strong> (0–100) – щомісячна допомога безробітним біженцям під час війни.</li>
+<li><strong>pay-for-return</strong> (0–300) – одноразова виплата біженцю, який повертається під час війни.</li>
+<li><strong>endwar-day</strong> (1–300) – день закінчення війни.</li>
+<li><strong>post-war-refugee-allowance</strong> (0–100), <strong>post-war-return-payment</strong> (0–300) і <strong>rebuild-percentage</strong> (0–100) – допомога, виплата за повернення і частка відновленої інфраструктури після війни.</li>
+</ul>
+<p><strong>Кнопки</strong></p>
+<ul>
+<li><strong>End War</strong> – негайно закінчує війну.</li>
+<li><strong>Attack from New Direction</strong> – переносить лінію фронту на інший бік сітки.</li>
+<li><strong>Pay 300$ to war zone</strong> – додає 300 одиниць до заощаджень усіх громадян, які живуть у містах східного стовпця.</li>
+</ul>
+<p><strong>Лічильники та графіки</strong></p>
+<ul>
+<li><strong>Refugees</strong> і лічильники під кожним містом – кількість біженців і чисельність населення кожного міста.</li>
+<li><strong>Hostilities</strong> – інтенсивність бойових дій.</li>
+<li><strong>Population</strong> – зміни чисельності населення кожного міста.</li>
+<li><strong>Economy</strong> і <strong>Citizens Econ State Distribution</strong> – заощадження та ресурси міст і розподіл заощаджень.</li>
+<li><strong>Chronic Stress Level</strong>, <strong>Refugee Employment</strong> і <strong>Refugee Adaptation</strong> – середній рівень стресу, частка працевлаштованих біженців та їхня адаптація.</li>
+</ul>
+<p><strong>Кольори:</strong> міста білі; червоний – громадяни, які живуть як зазвичай; помаранчевий – ті, хто розглядає переїзд; жовтий – ті, хто переїхав.</p>
+<h2 id="що-можна-дослідити">Що можна дослідити</h2>
+<ul>
+<li>Змінюйте <code>endwar-day</code> від 50 до 300 і порівнюйте кількість біженців, які повернулися на 365-й день симуляції.</li>
+<li>Порівняйте відбудову на 0 %, 50 % і 100 % за раннього і пізнього закінчення війни.</li>
+<li>Збільште виплату за повернення або зменште повоєнну допомогу й порівняйте кількість повернень із базовим сценарієм.</li>
+<li>Натисніть <strong>Attack from New Direction</strong> і простежте, як змінюється напрямок переїздів.</li>
+<li>Натисніть <strong>Pay 300$ to war zone</strong> на початку прогону і простежте, чи вдасться виїхати більшій кількості бідних громадян.</li>
+<li>Змінюйте <code>friends-and-family</code> від 1 до 10 і простежте, чи виїжджають громадяни більшими групами.</li>
+</ul>
+<h2 id="література">Література</h2>
+<p>Grimm, V., Railsback, S. F., Vincenot, C. E., Berger, U., Gallagher, C., DeAngelis, D. L., Edmonds, B., Ge, J., Giske, J., Groeneveld, J., Johnston, A. S. A., Milles, A., Nabe-Nielsen, J., Polhill, J. G., Radchuk, V., Rohwäder, M.-S., Stillman, R. A., Thiele, J. C., &amp; Ayllón, D. (2020). The ODD protocol for describing agent-based and other simulation models: A second update to improve clarity, replication, and structural realism. <em>Journal of Artificial Societies and Social Simulation</em>, 23(2), 7. <a href="https://doi.org/10.18564/jasss.4259" target="_blank" rel="noopener" class="uri">https://doi.org/10.18564/jasss.4259</a></p>
+<p>Kahneman, D., &amp; Tversky, A. (1979). Prospect theory: An analysis of decision under risk. <em>Econometrica</em>, 47(2), 263–291. <a href="https://doi.org/10.2307/1914185" target="_blank" rel="noopener" class="uri">https://doi.org/10.2307/1914185</a></p>
+<p>Lazarus, R. S., &amp; Folkman, S. (1984). <em>Stress, appraisal, and coping</em>. Springer.</p>
+<p>Mykhailyshyna, D., Samoiliuk, M., &amp; Tomilina, M. (2023). <em>Refugees from Ukraine: Who are they, how many are there and how to return them?</em> Centre for Economic Strategy. <a href="https://ces.org.ua/wp-content/uploads/2023/09/refugees.pdf" target="_blank" rel="noopener" class="uri">https://ces.org.ua/wp-content/uploads/2023/09/refugees.pdf</a></p>
+<p>Mykhailyshyna, D., Samoiliuk, M., Tomilina, M., Myronenko, O., Levchenko, Y., &amp; Vyshlinsky, H. (2025). <em>Ukrainian refugees after three years abroad: How many and who will return? Fourth wave of research</em>. Centre for Economic Strategy. <a href="https://ces.org.ua/wp-content/uploads/2025/03/ukrainian-refugees.-fourth-wave.pdf" target="_blank" rel="noopener" class="uri">https://ces.org.ua/wp-content/uploads/2025/03/ukrainian-refugees.-fourth-wave.pdf</a></p>
+<p>Özüorçun Küçükertan, N., &amp; Karancı, A. N. (2023). A study for scale development: War Trauma Exposure Scale. <em>AYNA Klinik Psikoloji Dergisi</em>, 10(2), 265–293. <a href="https://doi.org/10.31682/ayna.1202068" target="_blank" rel="noopener" class="uri">https://doi.org/10.31682/ayna.1202068</a></p>
+<p>Serdyuk, A. (2025). <em>Netlogo Relocation Model 5</em> [Model and ODD]. Zenodo. <a href="https://doi.org/10.5281/zenodo.15823652" target="_blank" rel="noopener" class="uri">https://doi.org/10.5281/zenodo.15823652</a></p>
+<p>Starcke, K., &amp; Brand, M. (2012). Decision making under stress: A selective review. <em>Neuroscience &amp; Biobehavioral Reviews</em>, 36(4), 1228–1248.</p>
+
+</article>
+</body>
+</html>
